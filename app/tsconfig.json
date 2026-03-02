@@ -1,0 +1,30 @@
+{
+    "compileOnSave": false,
+    "compilerOptions": {
+        "baseUrl": "./",
+        "outDir": "./dist/out-tsc",
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "sourceMap": true,
+        "declaration": false,
+        "module": "esnext",
+        "moduleResolution": "node",
+        "experimentalDecorators": true,
+        "importHelpers": true,
+        "target": "ES2022",
+        "typeRoots": [
+            "node_modules/@types"
+        ],
+        "lib": [
+            "ESNext",
+            "dom"
+        ],
+        "useDefineForClassFields": false
+    },
+    // "angularCompilerOptions": {
+    //     "strictTemplates": true,
+    //     "preserveWhitespaces": true,
+    //     "enableI18nLegacyMessageIdFormat": false,
+    //     "strictInjectionParameters": true,
+    // }
+}

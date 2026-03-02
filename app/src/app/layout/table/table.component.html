@@ -1,0 +1,213 @@
+<div [attr.id]="id" #container class="dg-table table-container">
+    <table-loading *ngIf="loadingEnabled" [loading]="loading"></table-loading>
+
+    <div class="table-header d-flex mb-3" *ngIf="pageSizeEnabled || stateEnabled || toggleable || searchEnabled">
+        <div class="me-auto" *ngIf="pageSizeEnabled">
+            <table-page-size
+                [pageSize]="pageSize"
+                [pageSizeList]="pageSizeList"
+                (pageSizeChange)="pageSizeChange.emit($event)"
+            />
+        </div>
+
+        <div *ngIf="customButtons && customButtons.length > 0" class="custom-button-templates">
+            <ng-template *ngFor="let customButton of customButtons" [ngTemplateOutlet]="customButton"/>
+        </div>
+
+        <div
+            *ngIf="stateEnabled"
+            class="table-config-switch me-1 ms-1 border-end"
+            [ngClass]="columnSearchIconHidden ? 'disableContent' : ''"
+        >
+            <table-state
+                [tableStates]="tableStates"
+                [currentState]="tableState"
+                (stateSave)="onStateSave($event)"
+                (stateSelect)="onStateSelect($event)"
+                (stateDelete)="onStateDelete($event)"
+                (stateUpdate)="onStateUpdate($event)"
+                (stateReset)="onStateReset()"
+            />
+        </div>
+
+        <div
+            *ngIf="toggleable"
+            class="table-toggle me-1 ms-1 border-end" 
+            [ngClass]="columnSearchIconHidden ? 'disableContent' : ''"
+        >
+            <table-column-toggle
+                [columns]="columns"
+                (columnsReset)="onColumnsReset()"
+                (columnVisibilityChange)="onColumnVisibilityChange($event)"
+            />
+        </div>
+
+        <div *ngIf="columnSearchEnabled" class="btn-group me-1 ms-1 border-end">
+            <button class="btn btn-secondary btn-sm" type="button" (click)="onColumnSearchVisibilityChange()">
+                <i class="fas fa-filter"></i> Filter
+            </button>
+        </div>
+
+        <div class="table-search ms-1" *ngIf="searchEnabled">
+            <table-search
+                [debounceTime]="debounceTime"
+                (searchChange)="searchChange.emit($event)"
+            />
+        </div>
+    </div>
+
+    <table #table layout-table class="table">
+        <!-- Main Header -->
+        <thead table-head [sortable]="sortable">
+            <tr class="table-head">
+                <!-- Dragging Column Header -->
+                <th *ngIf="isDraggable" [ngStyle]="{'width': '2rem'}"></th>
+                
+                <!-- Selection Column Header -->
+                <th *ngIf="selectEnabled" [ngStyle]="{'width': '2rem'}">
+                    <div class="form-check">
+                        <input
+                            class="form-check-input position-static"
+                            type="checkbox"
+                            value="all"
+                            title="select-all-rows"
+                            [checked]="items.length === selectedItems.length && items.length > 0"
+                            (change)="toggleAllRowSelections($event)"
+                        />
+                    </div>
+                </th>
+                
+                <!-- Existing Columns -->
+                <th
+                    table-column-head *ngFor="let column of columns"
+                    [column]="column"
+                    [sortActivated]="column.name === sort.name"
+                    [ngClass]="columnClasses"
+                    [ngStyle]="column.style"
+                    [hidden]="column.hidden"
+                    (sortChange)="onSortChange($event)" 
+                >
+                </th>
+            </tr>
+        </thead>
+
+        <!-- Column Search Header -->
+        <thead
+            table-column-search
+            *ngIf="columnSearchEnabled && columnSearchIconHidden"
+            [form]="columnSearchForm"
+            [columns]="columns"
+            [selectEnabled]="selectEnabled"
+            [formGroup]="columnSearchForm" 
+            (columnSearchChange)="columnSearchChange.emit($event)"
+        >
+            <tr>
+                <!-- Dragging Column (No Search Input) -->
+                <th *ngIf="isDraggable" [ngStyle]="{'width': '2rem'}"></th>
+                
+                <!-- Selection Column (No Search Input) -->
+                <th *ngIf="selectEnabled" [ngStyle]="{'width': '2rem'}"></th>
+                
+                <!-- Search Inputs for Columns -->
+                <th *ngFor="let column of columns" [hidden]="column.hidden">
+                    <input type="text" class="form-control form-control-sm" [formControlName]="column.name"
+                        placeholder="Search {{column.display}}" />
+                </th>
+            </tr>
+        </thead>
+
+        <!-- Table Body -->
+        <tbody table-body *ngIf="!groupRowsBy; else rowGroupTable" [bodyClasses]="bodyClasses" cdkDropList
+            [cdkDropListData]="items" [cdkDropListDisabled]="!isDraggable" (cdkDropListDropped)="onRowDrop($event)">
+            <tr
+                table-row
+                *ngFor="let item of items; let rowIndex = index"
+                [item]="item"
+                [rowIndex]="rowIndex"
+                cdkDrag
+                [ngClass]="[
+                    (rowClasses && rowClasses.length ? rowClasses.join(' ') : ''),
+                    reportRowValidationClass ? reportRowValidationClass(item) : ''
+                ]"
+            >
+                <!-- Dragging Column -->
+                <td *ngIf="isDraggable" cdkDragHandle [ngStyle]="{'width': '2rem'}">
+                    <i class="fas fa-grip-vertical"></i>
+                </td>
+                
+                <!-- Selection Column -->
+                <td *ngIf="selectEnabled" [ngStyle]="{'width': '2rem'}">
+                    <div class="form-check">
+                        <input
+                            class="form-check-input position-static"
+                            type="checkbox"
+                            [value]="item"
+                            title=""
+                            [checked]="selectedItems.includes(item)"
+                            (change)="toggleRowSelection(item, $event)"
+                        />
+                    </div>
+                </td>
+                
+                <!-- Data Columns -->
+                <td
+                    table-cell
+                    *ngFor="let column of columns"
+                    [column]="column"
+                    [item]="item"
+                    [hidden]="column.hidden"
+                    [rowIndex]="rowIndex"
+                    [ngStyle]="column.style"
+                    [ngClass]="{ 'row-hover-pointer': enableObjectReferenceLinks && column.name !== 'type_id' }" 
+                    (click)="column.name !== 'type_id' && enableObjectReferenceLinks ? navigateToItem(item) : null">
+                </td>
+            </tr>
+            
+            <!-- No-Data Row -->
+            <tr *ngIf="items?.length === 0">
+                <td class="text-center" [colSpan]="columns.length + (selectEnabled ? 1 : 0) + (isDraggable ? 1 : 0)">
+                    {{emptyMessage}}
+                </td>
+            </tr>
+        </tbody>
+
+        <!-- Grouped Rows Template -->
+        <ng-template #rowGroupTable>
+            <tbody
+                table-body
+                *ngFor="let rowGroup of groupRowsBy.group(items, groupRowsBy.src)"
+                [bodyClasses]="bodyClasses"
+            >
+                <tr>
+                    <td [colSpan]="columns.length + (selectEnabled ? 1 : 0) + (isDraggable ? 1 : 0)">
+                        Grouping is currently not complete implemented.
+                    </td>
+                </tr>
+            </tbody>
+        </ng-template>
+
+        <tfoot table-foot>
+        </tfoot>
+    </table>
+
+    <div class="table-footer d-flex">
+        <div class="me-auto">
+            <table-info
+                *ngIf="infoEnabled"
+                [show]="items?.length"
+                [total]="totalItems"
+                [selectEnabled]="selectEnabled"
+                [selected]="selectedItems.length"
+            />
+        </div>
+
+        <div *ngIf="paginationEnabled">
+            <table-pagination
+                [currentPage]="page"
+                [totalItems]="totalItems"
+                [pageSize]="pageSize"
+                (pageChange)="onPageChange($event)"
+            />
+        </div>
+    </div>
+</div>

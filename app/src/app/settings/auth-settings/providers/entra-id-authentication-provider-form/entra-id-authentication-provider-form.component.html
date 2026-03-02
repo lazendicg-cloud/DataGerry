@@ -1,0 +1,176 @@
+<div class="card-header">
+  <ul class="nav nav-tabs card-header-tabs">
+    <li class="nav-item">
+      <a class="nav-link active" data-bs-toggle="tab" href="#entra-id-global-panel"
+         role="tab">
+        Entra ID Authentication Provider
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-bs-toggle="tab" href="#entra-id-config-panel"
+         role="tab">
+        Azure AD Config
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-bs-toggle="tab" href="#entra-id-role-mapping-panel"
+         role="tab">
+        Role Mapping
+      </a>
+    </li>
+  </ul>
+</div>
+<div class="card-body" [formGroup]="form">
+  <div class="tab-content">
+    <!-- Global Settings -->
+    <div id="entra-id-global-panel" class="tab-pane fade show active">
+      <div class="form-group row mb-3">
+        <div class="col-sm-3">Active:</div>
+        <div class="col-sm-9">
+          <div class="form-check">
+            <input class="custom-control-input" type="checkbox"
+                   formControlName="active" id="entra-id-provider-active-input">
+            <label class="custom-control-label" for="entra-id-provider-active-input"></label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label" for="default-group-input">Default Group:</label>
+        <div class="col-sm-9">
+          <div class="input-group">
+            <select class="form-select" id="default-group-input" formControlName="default_group">
+              <option *ngFor="let group of groups"
+                      [value]="group.public_id">{{getGroupLabel(group)}}</option>
+            </select>
+          </div>
+          <small class="description form-text text-muted">
+            Default group when no role mapping matches
+          </small>
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label" for="role-claim-input">Role Claim Name:</label>
+        <div class="col-sm-9">
+          <div class="input-group">
+            <input class="form-control" type="text" id="role-claim-input"
+                   formControlName="role_claim_name" placeholder="roles">
+          </div>
+          <small class="description form-text text-muted">
+            Name of the claim in the ID token containing roles (default: 'roles')
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Azure AD Configuration -->
+    <div id="entra-id-config-panel" class="tab-pane fade" role="tabpanel">
+      <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label" for="tenant-id-input">Tenant ID:</label>
+        <div class="col-sm-9">
+          <div class="input-group">
+            <input class="form-control" type="text" id="tenant-id-input"
+                   formControlName="tenant_id" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+          </div>
+          <small class="description form-text text-muted">
+            Azure AD Tenant ID (can be found in Azure Portal > Azure Active Directory)
+          </small>
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label" for="client-id-input">Client ID:</label>
+        <div class="col-sm-9">
+          <div class="input-group">
+            <input class="form-control" type="text" id="client-id-input"
+                   formControlName="client_id" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+          </div>
+          <small class="description form-text text-muted">
+            Application (client) ID from Azure App Registration
+          </small>
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label" for="client-secret-input">Client Secret:</label>
+        <div class="col-sm-9">
+          <div class="input-group">
+            <input class="form-control" type="password" id="client-secret-input"
+                   formControlName="client_secret">
+          </div>
+          <small class="description form-text text-muted">
+            Client secret created in Azure Portal > App Registrations > Certificates & secrets
+          </small>
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label" for="redirect-uri-input">Redirect URI:</label>
+        <div class="col-sm-9">
+          <div class="input-group">
+            <input class="form-control" type="text" id="redirect-uri-input"
+                   formControlName="redirect_uri" placeholder="https://your-datagerry/rest/auth/entra_id/callback">
+          </div>
+          <small class="description form-text text-muted">
+            Must match the redirect URI in Azure Portal > App Registrations > Authentication
+          </small>
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label" for="authority-input">Authority:</label>
+        <div class="col-sm-9">
+          <div class="input-group">
+            <input class="form-control" type="text" id="authority-input"
+                   formControlName="authority">
+          </div>
+          <small class="description form-text text-muted">
+            Usually https://login.microsoftonline.com for public cloud
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Role Mapping -->
+    <div id="entra-id-role-mapping-panel" class="tab-pane fade" role="tabpanel">
+      <div class="alert alert-info">
+        <strong>Role Mapping:</strong> Map Entra ID app roles to DataGerry groups.
+        Define app roles in Azure Portal under "App registrations" > "App roles".
+      </div>
+
+      <div formArrayName="role_mapping">
+        <div *ngFor="let mapping of roleMappingControl.controls; let i = index"
+             [formGroupName]="i"
+             class="card mb-3">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-5">
+                <label class="col-form-label">Entra ID Role:</label>
+                <input type="text" class="form-control" formControlName="entra_role"
+                       placeholder="e.g., DataGerry Admin">
+              </div>
+              <div class="col-md-5">
+                <label class="col-form-label">DataGerry Group:</label>
+                <select class="form-select" formControlName="group_id">
+                  <option *ngFor="let group of groups"
+                          [value]="group.public_id">{{getGroupLabel(group)}}</option>
+                </select>
+              </div>
+              <div class="col-md-2 d-flex align-items-end">
+                <button type="button" class="btn btn-outline-danger"
+                        (click)="removeRoleMapping(i)"
+                        [disabled]="roleMappingControl.length <= 1">
+                  <i class="fas fa-trash"></i> Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-outline-primary"
+              (click)="addRoleMapping()">
+        <i class="fas fa-plus"></i> Add Role Mapping
+      </button>
+    </div>
+  </div>
+</div>
+<div class="card-footer text-muted text-end">
+  <span class="badge bg-primary">External</span>
+  <span class="badge bg-info ms-2">OAuth2/OIDC</span>
+</div>

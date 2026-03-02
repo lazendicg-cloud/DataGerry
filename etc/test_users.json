@@ -1,0 +1,110 @@
+{
+    "admin@testgmbh.de": {
+        "user_name": "admin",
+        "password": "admin",
+        "email": "admin@testgmbh.de",
+        "active": true,
+        "subscriptions": [
+            {
+                "id": 1,
+                "name": "Sub-Test-1",
+                "is_valid": true,
+                "database": "testdb1",
+                "api_level": 2,
+                "config_item_limit": 1000,
+                "opencelium": {
+                    "connectors": [],
+                    "connections": [],
+                    "schedules": []
+                },
+                "masterPassword": "password"
+            }
+        ]
+    },
+    "admin@wurstgmbh.de": {
+        "user_name": "admin",
+        "password": "admin",
+        "email": "admin@wurstgmbh.de",
+        "active": true,
+        "subscriptions": [
+            {
+                "id": 2,
+                "name": "Sub-Wurst-1",
+                "is_valid": true,
+                "database": "testdb2",
+                "api_level": 2,
+                "config_item_limit": 1000,
+                "opencelium": {
+                    "connectors": [],
+                    "connections": [],
+                    "schedules": []
+                },
+                "masterPassword": "password"
+            },
+            {
+                "id": 3,
+                "name": "Sub-Wurst-2",
+                "is_valid": true,
+                "database": "testdb3",
+                "api_level": 2,
+                "config_item_limit": 10000,
+                "opencelium": {
+                    "connectors": [],
+                    "connections": [],
+                    "schedules": []
+                },
+                "masterPassword": "password"
+            }
+        ]
+    },
+    "admin@mustergmbh.de": {
+        "user_name": "admin",
+        "password": "admin",
+        "email": "admin@mustergmbh.de",
+        "active": true,
+        "subscriptions": [
+            {
+                "id": 4,
+                "name": "Sub-Muster-1",
+                "is_valid": true,
+                "database": "testdb4",
+                "api_level": 2,
+                "config_item_limit": 5000,
+                "opencelium": {
+                    "connectors": [],
+                    "connections": [],
+                    "schedules": []
+                },
+                "masterPassword": "password"
+            },
+            {
+                "id": 5,
+                "name": "Sub-Muster-2",
+                "is_valid": true,
+                "database": "testdb5",
+                "api_level": 2,
+                "config_item_limit": 7500,
+                "opencelium": {
+                    "connectors": [],
+                    "connections": [],
+                    "schedules": []
+                },
+                "masterPassword": "password"
+            },
+            {
+                "id": 6,
+                "name": "Sub-Muster-3",
+                "is_valid": true,
+                "database": "testdb6",
+                "api_level": 2,
+                "config_item_limit": 15000,
+                "opencelium": {
+                    "connectors": [],
+                    "connections": [],
+                    "schedules": []
+                },
+                "masterPassword": "password"
+            }
+        ]
+    }
+}

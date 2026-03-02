@@ -1,0 +1,84 @@
+<cmdb-content-header title="Export Objects" />
+
+<form [formGroup]="formExport" (ngSubmit)="exportObjectByTypeID()">
+    <div class="card">
+        <div class="card-body">
+            <div class="mb-3">
+                <label for="typeChooser" class="mb-2">
+                    Select Object Type <span class="required">*</span>
+                </label>
+
+                <ng-select
+                    id="typeChooser"
+                    [items]="typeList"
+                    required
+                    bindLabel="label"
+                    bindValue="public_id"
+                    placeholder="Choose your option"
+                    formControlName="type"
+                >
+                    <ng-template ng-label-tmp let-item="item">
+                        <i class="{{item?.render_meta?.icon}}"></i> {{item?.label}} #{{item?.public_id}}
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item">
+                        <i class="{{item?.render_meta?.icon}}"></i> {{item?.label}} #{{item?.public_id}}
+                    </ng-template>
+                </ng-select>
+
+                <!-- error block -->
+                <div
+                    *ngIf="isVisible && type.errors?.required"
+                    class="cross-validation-error-message alert alert-danger"
+                >
+                    Please enter type
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="formatChooser" class="mb-2">
+                    Output format <span class="required">*</span>
+                </label>
+
+                <ng-select
+                    id="formatChooser"
+                    [items]="formatList"
+                    required
+                    bindLabel="label"
+                    bindValue="extension"
+                    placeholder="Choose your option"
+                    formControlName="format"
+                >
+                    <ng-template ng-label-tmp let-item="item">
+                        <fa-icon icon="{{item.icon}}"></fa-icon> {{item.label}}
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item">
+                        <fa-icon icon="{{item.icon}}"></fa-icon> {{item.label}}
+                    </ng-template>
+                </ng-select>
+
+                <!-- error block -->
+                <div
+                    *ngIf="isVisible && format.errors?.required"
+                    class="cross-validation-error-message alert alert-danger"
+                >
+                    Please enter format
+                </div>
+            </div>
+
+            <button
+                type="button"
+                class="btn btn-success text-end"
+                [disabled]="!formExport.valid"
+                (click)="this.exportObjectByTypeID()"
+            >
+                Go!
+            </button>
+        </div>
+    </div>
+</form>
+
+
+<app-loading-popup 
+  [isVisible]="isLoading$ | async"
+  message="We're Processing the Data..."
+></app-loading-popup>

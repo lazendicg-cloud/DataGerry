@@ -1,0 +1,81 @@
+<div class="modal-header">
+  <h4 class="modal-title">
+    <!-- If in View Mode, show "View Protection Goal: [Name]" -->
+    <ng-container *ngIf="isViewMode; else editAddCopyMode">
+      View Protection Goal: {{ form.get('name')?.value }}
+    </ng-container>
+
+    <!-- If NOT in View Mode, show the usual Add/Edit/Copy text -->
+    <ng-template #editAddCopyMode>
+      <span *ngIf="isEditMode">
+        <span *ngIf="isCopyMode">Copy Protection Goal</span>
+        <span *ngIf="!isCopyMode">Edit Protection Goal</span>
+      </span>
+      <span *ngIf="!isEditMode">Add Protection Goal</span>
+    </ng-template>
+  </h4>
+
+  <!-- Textual "x" close button -->
+  <button type="button" class="close" (click)="onCancel()">
+    <span aria-hidden="true">×</span>
+  </button>
+</div>
+
+<div class="modal-body">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <!-- Show Name field ONLY if not in View Mode -->
+    <div *ngIf="!isViewMode" class="mb-3">
+      <label for="pgName" class="form-label">
+        Protection Goal Name <span class="text-danger">*</span>
+      </label>
+      <input
+        id="pgName"
+        type="text"
+        class="form-control"
+        formControlName="name"
+        placeholder="Enter protection goal name..."
+        (input)="checkDuplicateName()"
+      />
+      <!-- Error message if name is required -->
+      <div
+        class="invalid-feedback d-block"
+        *ngIf="form.get('name')?.touched && form.get('name')?.invalid"
+      >
+        Name is required.
+      </div>
+      <!-- Error message if name already exists -->
+      <div
+        class="invalid-feedback d-block"
+        *ngIf="isDuplicateName"
+      >
+        Name already exists.
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        {{ isViewMode ? 'Close' : 'Cancel' }}
+      </button>
+      <!-- Show Save/Create/Copy button only if not in view mode -->
+      <button
+        type="submit"
+        class="btn btn-success"
+        *ngIf="!isViewMode"
+        [disabled]="isSubmitting || form.invalid"
+      >
+        <span *ngIf="!isSubmitting">
+          <!-- If editing -->
+          <span *ngIf="isEditMode">
+            <span *ngIf="isCopyMode">Copy Protection Goal</span>
+            <span *ngIf="!isCopyMode">Save Changes</span>
+          </span>
+          <!-- If adding -->
+          <span *ngIf="!isEditMode">Add Protection Goal</span>
+        </span>
+        <!-- Spinner while submitting -->
+        <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm"></span>
+      </button>
+    </div>
+  </form>
+</div>

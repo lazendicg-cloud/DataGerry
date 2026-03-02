@@ -1,0 +1,16 @@
+<div id="app-wrapper">
+    <cmdb-navigation *ngIf="view === 'full'"/>
+    <cmdb-sidebar *ngIf="view === 'full'"/>
+    <main id="main">
+        <cmdb-breadcrumb *ngIf="view === 'full'"/>
+
+        <div id="content">
+            <div class="container-fluid">
+                <router-outlet></router-outlet>
+            </div>
+        </div>
+
+        <cmdb-footer *ngIf="view === 'full'"/>
+        <cmdb-toast-container/>
+    </main>
+</div>

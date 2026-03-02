@@ -1,0 +1,17 @@
+@import 'src/scss/variables';
+
+a {
+  color: #000000;
+  padding-left: 0.10rem;
+  padding-right: 0.10rem;
+
+  // &:hover{
+  //   > i{
+  //     color: theme-color('primary');
+  //   }
+  // }
+}
+
+::ng-deep ngb-modal-backdrop {
+  z-index: 100 !important;
+}

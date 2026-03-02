@@ -1,0 +1,62 @@
+/*
+* DATAGERRY - OpenSource Enterprise CMDB
+* Copyright (C) 2025 becon GmbH
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU Affero General Public License as
+* published by the Free Software Foundation, either version 3 of the
+* License, or (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU Affero General Public License for more details.
+*
+* You should have received a copy of the GNU Affero General Public License
+* along with this program.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+/* import bootstrap */
+@import "scss/variables";
+@import "bootstrap/scss/bootstrap";
+
+/* import font-awesome */
+@import "@fortawesome/fontawesome-free/css/all.css";
+@import "@fortawesome/fontawesome-free/css/v4-shims.css";
+@import "@fortawesome/fontawesome-free/css/regular.css";
+@import "@fortawesome/fontawesome-free/css/brands.css";
+@import "@fortawesome/fontawesome-free/css/solid.css";
+
+/* import archwizard */
+@import "node_modules/@rg-software/angular-archwizard/styles/archwizard.scss";
+
+/* custom global modules */
+@import "scss/mixins";
+@import "scss/utils";
+@import "scss/layout";
+@import "scss/forms";
+@import "scss/sidebar";
+@import "scss/render";
+
+// @import "scss/wizard";
+@import "scss/toast";
+@import "scss/table";
+@import "scss/icon";
+@import "scss/card";
+@import "scss/gimmick";
+@import "scss/intro";
+@import "scss/sidebar/tree";
+@import "scss/dnd";
+@import "scss/tree";
+@import "scss/filemanager";
+
+// Button styles
+@import "scss/buttons";
+
+// material imports
+@import "../node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css";
+
+//fix for z-indext of semitransparent modal background
+.modal-backdrop {
+    z-index: 1040 !important;
+}

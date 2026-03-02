@@ -1,0 +1,20 @@
+<app-loading-popup [isVisible]="isLoading$ | async" message="Loading ISMS Overview..."></app-loading-popup>
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-3 mb-4" *ngFor="let card of cards">
+      <div class="card">
+        <a [routerLink]="card.link">
+          <div
+            class="dash-card primary"
+            [ngClass]="{ 'greyish': card.validationStatus === false }"
+            [attr.title]="card.validationStatus === false ? 'Some error in configuration. Please validate.' : null"
+          >
+            <i [class]="card.icon"></i>
+            <span class="text-title">{{ card.title }}</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

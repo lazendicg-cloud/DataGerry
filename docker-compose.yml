@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  datagerry:
+    build: .
+    container_name: datagerry
+    ports:
+      - "4000:4000"
+    environment:
+      - SECRET_KEY=production-secret-key-change-this
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./etc/cmdb.conf:/app/etc/cmdb.conf:ro
+      - datagerry-data:/var/lib/datagerry
+      - datagerry-logs:/var/log/datagerry
+    depends_on:
+      - mongo
+    restart: unless-stopped
+    networks:
+      - datagerry-network
+    # Override the default config path to point to /app/etc/cmdb.conf
+    command: ["python", "-m", "cmdb", "--local", "--start", "--config", "/app/etc/cmdb.conf"]
+
+  mongo:
+    image: mongo:7
+    container_name: datagerry-mongo
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "27017:27017"
+    restart: unless-stopped
+    networks:
+      - datagerry-network
+
+volumes:
+  datagerry-data:
+  datagerry-logs:
+  mongo-data:
+
+networks:
+  datagerry-network:
+    driver: bridge
